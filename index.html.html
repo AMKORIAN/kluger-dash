@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kluger Dash</title>
+<style>
+:root{--bg:#eef1f6;--bg2:#dfe5ef;--card:rgba(255,255,255,.7);--bd:rgba(0,0,0,.08);--tx:#10141c;--mu:#5b6678;--ok:#12a150;--wa:#d99200;--cr:#d92d3a;--ac:#2a6df4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07090e;--bg2:#101725;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.1);--tx:#f2f5fa;--mu:#8b95a8;--ok:#2ee27a;--wa:#ffc133;--cr:#ff4757;--ac:#4d8dff}}
+:root[data-theme="dark"]{--bg:#07090e;--bg2:#101725;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.1);--tx:#f2f5fa;--mu:#8b95a8;--ok:#2ee27a;--wa:#ffc133;--cr:#ff4757;--ac:#4d8dff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 60% at 50% 0,var(--bg2),var(--bg));color:var(--tx);font:15px/1.4 -apple-system,"SF Pro Display",Inter,system-ui,sans-serif;max-width:480px;margin:auto;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:16px 14px 90px}
+h1{font-size:22px;margin:4px 2px 12px;display:flex;justify-content:space-between;align-items:center}
+.dot{font-size:12px;color:var(--ok);font-weight:500}
+.g{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row .g{margin:0}.row{margin-bottom:10px}
+.lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.u{font-size:12px;color:var(--mu);font-weight:400}
+.bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:3px;transition:width .6s}
+.ok{color:var(--ok)}.wa{color:var(--wa)}.cr{color:var(--cr)}
+.bgok{background:var(--ok)}.bgwa{background:var(--wa)}.bgcr{background:var(--cr)}
+svg text{fill:var(--tx);font-family:inherit}
+.arc{transition:stroke-dasharray .6s}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--bd);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:10px;padding:6px 0;cursor:pointer}
+nav button b{display:block;font-size:19px;font-weight:400}
+nav button.on{color:var(--ac)}
+.sc{display:none}.sc.on{display:block}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.li:last-child{border:0}
+.pill{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.sm{font-size:13px;color:var(--mu)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:8px}
+.bars div{flex:1;text-align:center;font-size:10px;color:var(--mu)}
+.bars i{display:block;background:linear-gradient(var(--ac),transparent);border-radius:6px 6px 0 0;margin-bottom:3px}
+.m{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.mp{width:100%;border-radius:12px;display:block;margin:8px 0}.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer}.tb{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}.tb td,.tb th{padding:5px 3px;text-align:right;border-bottom:1px solid var(--bd)}.tb th{color:var(--mu);font-weight:500}.in{width:84px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 7px;font:inherit;font-size:16px}.b2{background:transparent;color:var(--cr);border:1px solid var(--cr)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#0a0a0c;--card:#111114;--bd:#212126;--ac:#3e6ae1}}:root[data-theme="dark"]{--bg:#000;--bg2:#0a0a0c;--card:#111114;--bd:#212126;--ac:#3e6ae1}
+.g{backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:14px}nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}h1{font-weight:500;letter-spacing:-.01em}
+.hero{margin:0 -2px 14px;text-align:center}.hl1{display:flex;justify-content:space-between;align-items:flex-start;text-align:left;padding:2px 4px 0}.hn{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.fp{font-size:15px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--bd)}#car{width:100%;height:280px;display:block;touch-action:pan-y;cursor:grab}.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chips button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:99px;padding:9px 16px;font:inherit;font-size:13px;cursor:pointer}.chips .dotc{width:24px;height:24px;padding:0;border-radius:50%}
+.carsvg{display:block;width:100%;height:auto;margin:4px 0 2px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}.chips.qa{gap:16px;margin-top:6px}.chips.qa button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--mu);padding:0}.chips.qa b{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:var(--tx)}.big{font-weight:500}
+.carimg{display:block;width:100%;height:auto;margin:0 auto}
+.sw{width:42px;height:24px;border-radius:12px;background:var(--ok);position:relative}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
+<main>
+<section class="sc on" id="s0">
+<div id="alr" style="display:none;background:var(--cr);color:#fff;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:14px"></div>
+<div class="hero"><div class="hl1"><div><div class="hn">Kluger</div><div class="sm">2006 · 3.3 V6 · <span class="dot">● Simulated</span></div></div><div class="fp"><b>58</b>% <span class="u">fuel · 390 km</span></div></div><canvas id="car" style="display:none"></canvas><svg class="carsvg" style="display:none" viewBox="15 180 575 250"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f8"/><stop offset=".55" stop-color="#c9ced6"/><stop offset="1" stop-color="#8b919c"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3440"/><stop offset="1" stop-color="#0b0d11"/></linearGradient><radialGradient id="gl"><stop id="gs" offset="0" style="stop-color:var(--ac)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity="0"/></radialGradient></defs><ellipse cx="300" cy="410" rx="285" ry="20" fill="url(#gl)"/><ellipse cx="300" cy="410" rx="250" ry="6" fill="#000" opacity=".5"/><path d="M36,352 L29,329 L39,319 L49,291 L59,279 L69,275 L89,269 L109,264 L129,260 L149,257 L169,255 L179,255 L189,250 L209,236 L229,224 L249,213 L269,206 L289,199 L309,195 L329,194 L359,193 L449,193 L469,194 L489,195 L509,197 L519,201 L539,200 L549,234 L559,254 L569,307 L576,330 L574,352 L560,360 L513,364 A50 50 0 0 0 413 364 L400,372 L190,372 L176,364 A50 50 0 0 0 76 364 L60,360 Z" fill="url(#gb)" stroke="#fff" stroke-opacity=".35" stroke-linejoin="round"/><path d="M214,252 L298,205 L506,205 L540,212 L545,258 L520,258 L440,260 L300,264 L224,266 Z" fill="url(#gg)"/><path d="M322,205 V264 M446,205 V260 M503,206 V258" stroke="#d3d7de" stroke-width="5"/><path d="M280,196 L510,199" stroke="#2a2d33" stroke-width="3" stroke-linecap="round"/><path d="M322,266 V366 M447,262 V362 M206,264 V362" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/><rect x="294" y="275" width="18" height="4" rx="2" fill="#8b919c"/><rect x="416" y="272" width="18" height="4" rx="2" fill="#8b919c"/><path d="M42,293 L62,297 L60,308 L45,306 Z" fill="#fff"/><rect x="549" y="268" width="17" height="38" rx="4" fill="#e5303d"/><g id="w1" data-c="126 364"><circle cx="126" cy="364" r="42" fill="#0d0e10"/><circle cx="126" cy="364" r="29" fill="#9ca0a8"/><path d="M126,364 L126,338 M126,364 L150.7,356 M126,364 L141.3,385 M126,364 L110.7,385 M126,364 L101.3,356" stroke="#3a3d44" stroke-width="6" stroke-linecap="round"/><circle cx="126" cy="364" r="6" fill="#3a3d44"/></g><g id="w2" data-c="463 364"><circle cx="463" cy="364" r="42" fill="#0d0e10"/><circle cx="463" cy="364" r="29" fill="#9ca0a8"/><path d="M463,364 L463,338 M463,364 L487.7,356 M463,364 L478.3,385 M463,364 L447.7,385 M463,364 L438.3,356" stroke="#3a3d44" stroke-width="6" stroke-linecap="round"/><circle cx="463" cy="364" r="6" fill="#3a3d44"/></g></svg><div class="sm" id="hst" style="margin:2px 0 10px">Parked</div><div class="chips qa"><button data-go="1"><b>⚠</b>Diagnostics</button><button data-go="2"><b>↗</b>Trips</button><button data-go="3"><b>⛽</b>Fuel</button><button data-go="4"><b>🔧</b>Service</button></div><div class="chips" id="sw2" style="display:none"></div><div class="chips" style="display:none"><button id="lm">Load my 3D model (.glb)</button><button id="lf">Flip</button><button id="ld">Built-in car</button><input type="file" id="lmf" accept=".glb" hidden></div><div class="sm" id="lmm" style="text-align:center;margin-top:6px"></div></div>
+<div class="g" style="text-align:center;padding-bottom:6px">
+<svg viewBox="0 0 200 170" width="100%" style="max-width:330px">
+<circle cx="100" cy="100" r="76" fill="none" stroke="var(--bd)" stroke-width="12" stroke-linecap="round" stroke-dasharray="360 478" transform="rotate(135 100 100)"/>
+<circle id="rpmArc" class="arc" cx="100" cy="100" r="76" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 478" transform="rotate(135 100 100)"/>
+<text id="spd" x="100" y="108" text-anchor="middle" font-size="48" font-weight="700">0</text>
+<text x="100" y="126" text-anchor="middle" font-size="11" style="fill:var(--mu)">km/h</text>
+<text id="rpm" x="100" y="150" text-anchor="middle" font-size="13" style="fill:var(--mu)">0 rpm</text>
+</svg></div>
+<div class="g"><div class="lab">Odometer</div><div class="big"><span id="odo">214,386.4</span> <span class="u">km</span></div><div class="tri"><div><div class="lab">Today</div><div class="m"><span id="today">38.2</span><span class="u"> km</span></div></div><div><div class="lab">This trip</div><div class="m"><span id="tkm">0.0</span><span class="u"> km</span></div></div><div><div class="lab">Trip cost</div><div class="m ok" id="tcost">A$0.00</div></div></div><div class="sm" id="stn1" style="margin-top:10px"></div></div>
+<div class="row"><div class="g"><div class="lab">Health</div><div class="big ok" id="hs">92</div><div class="sm" id="hl">Excellent</div></div>
+<div class="g"><div class="lab">Fuel economy</div><div class="big" id="eco">9.4</div><div class="u">L/100km</div></div></div>
+<div class="row" id="tiles"></div>
+</section>
+
+<section class="sc" id="s1">
+<h1>Diagnostics</h1>
+<div class="g" style="display:flex;gap:14px;align-items:center">
+
+<div><div class="lab">Engine health</div><div class="sm" id="hlt">Live status appears after you connect and read codes.</div></div></div>
+<div id="fac" style="display:none"></div>
+<div class="lab" style="margin:8px 2px">Fault codes</div>
+<div class="g"><div id="dtcl" class="sm">Not read yet.</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="rdc">Read codes</button><button class="btn b2" id="clc">Clear codes</button></div><div class="sm" id="dtcm"></div></div>
+
+</section>
+
+<section class="sc" id="s2">
+<h1>Trips</h1>
+<div class="g"><div class="lab">Today</div><div class="big"><span id="today2">38.2</span> km <span class="u">· <span id="todayc">A$0.00</span> fuel</span></div></div>
+<div class="g"><div class="lab" id="wkl">This week · 0 km</div><div class="bars" id="wk"></div></div>
+<div class="g" id="trips"></div>
+</section>
+
+<section class="sc" id="s3">
+<h1>Fuel</h1>
+<div class="g"><div class="lab">Favourite servo · tap a pin to change</div>
+<svg id="map" class="mp" viewBox="0 0 300 170"></svg>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="sm">★ <span id="stn"></span></div><div class="big"><span id="e10">0</span> <span class="u">A$/L · E10</span></div></div><button class="btn" id="sim">Run daily update</button></div>
+<div class="sm" id="upd" style="margin-top:8px"></div>
+<div class="sm" style="margin-top:4px">Schematic map with sample prices. The real app pulls E10 from NSW FuelCheck once a day.</div></div>
+<div class="g"><div class="lab">Fuel level</div><div class="big"><span id="fl">58</span>% <span class="u">· ~<span id="rng">390</span> km range</span></div><div class="bar" style="height:12px"><i id="flb" class="bgok" style="width:58%"></i></div></div>
+<div class="row"><div class="g"><div class="lab">Average</div><div class="big">10.1</div><div class="u">L/100km</div></div><div class="g"><div class="lab">Efficiency</div><div class="big ok">78</div><div class="u">/ 100</div></div></div>
+<div class="row"><div class="g"><div class="lab">Avg cost / trip</div><div class="big" id="ctrip">A$0</div></div><div class="g"><div class="lab">Cost / month</div><div class="big" id="cmon">A$0</div></div></div>
+</section>
+
+<section class="sc" id="s4">
+<h1>Maintenance</h1>
+<div class="g"><div class="lab">Maintenance health</div><div class="big"><span id="mhs">74</span> <span class="u">/ 100</span></div></div>
+<div class="g" id="mt"></div>
+</section>
+
+<section class="sc" id="s5">
+<h1>Settings</h1>
+<div class="g">
+<div class="li"><span>Adapter</span><span class="sm" id="cs">Not connected</span></div>
+<div style="display:flex;gap:8px;margin:8px 0"><button class="btn" id="cn">Connect to adapter</button><button class="btn b2" id="od">Set odometer</button></div>
+<div class="li"><span>Demo mode (simulated data)</span><input type="checkbox" id="dm" checked style="width:22px;height:22px"></div>
+<div class="sm" id="st" style="margin:8px 0">Self-test: not run</div>
+<div class="lab" style="margin-top:8px">Adapter debug (raw TX/RX)</div><pre id="dbg" class="sm" style="max-height:170px;overflow:auto;white-space:pre-wrap;margin:4px 0 0"></pre>
+<div class="li"><span>Units</span><span class="sm">Metric · L/100km</span></div>
+<div class="li"><span>E10 price source</span><span class="sm" id="setStn">–</span></div>
+<div class="li"><span>Coolant warning</span><span class="sm">105 °C</span></div>
+<div class="li"><span>Auto-record trips</span><div class="sw"></div></div>
+<div class="li"><span>Cloud sync (Supabase)</span><span class="sm">Off</span></div></div>
+<div class="g sm">Open this page in the Bluefy browser, switch the ignition on, then tap Connect. Odometer, clearing codes and settings lock above 5 km/h. Trips record automatically while you drive. Set the E10 price on the Fuel page. Units, price source and cloud sync are not wired up yet.</div>
+</section>
+<section class="sc" id="s6">
+<h1>Data</h1>
+<div class="g"><div class="lab">Saved on this device</div>
+<div class="tri" style="grid-template-columns:1fr 1fr"><div><div class="lab">Live samples</div><div class="m" id="dN">0</div></div><div><div class="lab">Trips</div><div class="m" id="dT">0</div></div><div><div class="lab">Fuel price records</div><div class="m" id="dP">0</div></div><div><div class="lab">Fault codes</div><div class="m" id="dF">0</div></div></div>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="xl">Export to Excel (.xlsx)</button><button class="btn b2" id="clr">Clear live log</button><button class="btn b2" id="cp">Copy log</button></div>
+<div class="sm" style="margin-top:10px">Logging: one reading every 30 seconds, only while the car is moving, 8 fields, newest 500 kept (about 35 KB).</div><div class="sm" id="xmsg" style="margin-top:8px"></div></div>
+<div class="g"><div class="lab">Latest live samples</div><div style="overflow-x:auto"><table class="tb" id="dt"></table></div></div>
+<div class="g sm">The workbook has 8 sheets: Summary, Live Log, Trips, Daily, Fuel Prices, Fault Codes, Maintenance and Health Factors. Earlier trips and daily history are sample data in this prototype.</div>
+</section>
+</main>
+<nav id="nav"></nav>
+<script>
+var T=[["Dash","◎"],["Diag","⚠"],["Trips","↗"],["Fuel","⛽"],["Service","🔧"],["Settings","⚙"],["Data","🗄"]];
+var nav=document.getElementById("nav");
+T.forEach(function(t,i){var b=document.createElement("button");b.innerHTML="<b>"+t[1]+"</b>"+t[0];if(!i)b.className="on";b.onclick=function(){
+document.querySelectorAll(".sc").forEach(function(e,j){e.classList.toggle("on",j==i)});
+nav.querySelectorAll("button").forEach(function(e,j){e.classList.toggle("on",j==i)});};nav.appendChild(b)});
+var $=function(i){return document.getElementById(i)};
+var tiles=[["Coolant","°C","cool",[100,108]],["Engine load","%","load",[80,95]],["Throttle","%","thr",[85,98]],["Battery","V","volt",null],["MAF","g/s","maf",[80,120]],["Fuel trim","%","trim",[8,15]],["Intake air","°C","iat",[55,70]],["Runtime","min","run",null]];
+$("tiles").innerHTML=tiles.map(function(t){return '<div class="g"><div class="lab">'+t[0]+'</div><div class="big" id="t_'+t[2]+'">–</div><div class="u">'+t[1]+'</div><div class="bar"><i id="b_'+t[2]+'" style="width:0"></i></div></div>'}).join("");
+var fac=[];
+$("fac").innerHTML=fac.map(function(f){var c=f[1]>=85?"bgok":f[1]>=70?"bgwa":"bgcr";return '<div style="margin-bottom:8px"><div class="sm" style="display:flex;justify-content:space-between"><span>'+f[0]+'</span><span>'+f[1]+'</span></div><div class="bar"><i class="'+c+'" style="width:'+f[1]+'%"></i></div></div>'}).join("");
+var wk=[["M",42],["T",55],["W",30],["T",61],["F",48],["S",38],["S",38]];
+$("wk").innerHTML=wk.map(function(d){return '<div><i style="height:'+d[1]+'px"></i>'+d[0]+'</div>'}).join("");
+var tr=[];
+function fmt(n){return "A$"+n.toFixed(2)}
+function renderTrips(){$("trips").innerHTML=tr.map(function(t){var c=parseFloat(t[3])*t[6];return '<div class="li"><div><b>'+t[1]+' trip</b><div class="sm">'+t[0]+' · '+t[2]+' · '+t[3]+' · '+t[4]+'</div><div class="sm">'+fmt(c)+' @ '+(t[6]*100).toFixed(1)+' c/L E10</div></div><span class="ok">'+t[5]+'</span></div>'}).join("")}
+renderTrips();
+var mt=[["Engine oil",82,"Due in 1,800 km"],["Spark plugs",55,"Due in 12,000 km"],["Air filter",35,"Due in 3 months"],["Transmission fluid",70,"Due in 8,000 km"],["Coolant",90,"Due in 14 months"],["Brake pads",28,"Inspect soon"]];
+$("mt").innerHTML=mt.map(function(m){var c=m[1]>=60?"bgok":m[1]>=35?"bgwa":"bgcr";return '<div style="margin-bottom:10px"><div class="sm" style="display:flex;justify-content:space-between"><span style="color:var(--tx)">'+m[0]+'</span><span>'+m[2]+'</span></div><div class="bar"><i class="'+c+'" style="width:'+m[1]+'%"></i></div></div>'}).join("");
+var S=[{n:"7-Eleven Enmore",x:80,y:80,p:229.0},{n:"Speedway Regents Park",x:150,y:40,p:219.5},{n:"Metro Windsor",x:230,y:95,p:221.5}],sel=0,upd=new Date(),odo=214386.4,today=0,tdL=0,tkm=0;
+try{var q=localStorage.getItem("kdSel");if(q!==null&&S[+q])sel=+q}catch(e){}
+function price(){return S[sel].p/100}
+function drawMap(){var h='<rect width="300" height="170" rx="12" fill="var(--bg2)"/><path d="M0 130 C80 95 140 135 300 85M55 0 C80 60 110 110 100 170M200 0 L235 170" stroke="var(--bd)" stroke-width="7" fill="none"/>';S.forEach(function(s,i){var on=i==sel;h+='<g data-i="'+i+'" style="cursor:pointer"><circle cx="'+s.x+'" cy="'+s.y+'" r="'+(on?13:10)+'" fill="'+(on?'var(--ac)':'var(--card)')+'" stroke="var(--ac)" stroke-width="2"/><text x="'+s.x+'" y="'+(s.y+4)+'" text-anchor="middle" font-size="11" style="fill:'+(on?'#fff':'var(--tx)')+'">⛽</text><text x="'+s.x+'" y="'+(s.y+28)+'" text-anchor="middle" font-size="10" font-weight="600">'+s.p.toFixed(1)+'c</text></g>'});$("map").innerHTML=h;$("map").querySelectorAll("g").forEach(function(g){g.onclick=function(){sel=+g.getAttribute("data-i");try{localStorage.setItem("kdSel",sel)}catch(e){}info()}})}
+function info(){drawMap();$("stn").textContent=S[sel].n;$("e10").textContent=price().toFixed(3);$("upd").textContent="Updated "+upd.toLocaleString("en-AU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" · next auto-update tomorrow 05:30";$("stn1").textContent="E10 "+price().toFixed(3)+" A$/L at "+S[sel].n;$("setStn").textContent=S[sel].n;$("ctrip").textContent=fmt(5.3*price());$("cmon").textContent=fmt(112*price())}
+$("sim").onclick=function(){S[sel].p=Math.round((S[sel].p+Math.random()*6-3)*10)/10;upd=new Date();info()};
+info();
+var LOG=[],PRICES=[],DL=null,n=0,HDR=["Time","Speed km/h","RPM","Load %","Coolant °C","Battery V","Fuel trim %","Odometer km"];
+function ts(){return new Date().toLocaleString("sv-SE").slice(0,19)}
+var DS=ts().slice(0,10);
+try{var d0=JSON.parse(localStorage.getItem("kdData2")||"null");if(d0){LOG=d0.log||[];PRICES=d0.prices||[];if(d0.odo)odo=d0.odo;if(d0.date===DS&&d0.today!=null){today=d0.today;tdL=d0.tdl||0}}}catch(e){}
+function persist(){try{localStorage.setItem("kdData2",JSON.stringify({log:LOG,prices:PRICES,odo:odo,today:today,tdl:tdL,date:DS}))}catch(e){}}
+var DTC=[];
+var DAYS=[];
+function logPrice(){var l=PRICES[PRICES.length-1];if(!l||l[1]!=S[sel].n||l[2]!=S[sel].p){PRICES.push([ts(),S[sel].n,S[sel].p,"E10"]);persist();refreshData()}}
+var _i=info;info=function(){_i();logPrice()};
+function refreshData(){$("dN").textContent=LOG.length;$("dT").textContent=tr.length;$("dP").textContent=PRICES.length;$("dF").textContent=DTC.length;
+$("dt").innerHTML="<tr><th>Time</th><th>km/h</th><th>RPM</th><th>Load</th><th>°C</th><th>V</th></tr>"+LOG.slice(-6).reverse().map(function(x){return "<tr><td>"+x[0].slice(11)+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td><td>"+x[3]+"</td><td>"+x[4]+"</td><td>"+x[5]+"</td></tr>"}).join("")}
+var lastLog=0,LOGMS=30000;function sampleLog(spd,rpm,load,v){var now=Date.now();if(spd>1&&now-lastLog>=LOGMS){lastLog=now;LOG.push([ts(),Math.round(spd),rpm,Math.round(load),Math.round(v.cool),+v.volt.toFixed(1),+v.trim.toFixed(1),+odo.toFixed(1)]);if(LOG.length>500)LOG.shift();refreshData();persist()}}
+function sheet(h,rows,w){var ws=XLSX.utils.aoa_to_sheet([h].concat(rows));ws["!cols"]=h.map(function(x,i){return{wch:(w&&w[i])||Math.max(11,x.length+2)}});return ws}
+async function exportExcel(){
+var msg=$("xmsg");
+if(!window.XLSX){msg.textContent="The Excel library did not load.";return}
+if(!DL){msg.textContent="Saving files isn’t available in this view. Open the app in claude.ai to export.";return}
+var wb=XLSX.utils.book_new(),add=function(ws,nm){XLSX.utils.book_append_sheet(wb,ws,nm)};
+add(XLSX.utils.aoa_to_sheet([["Vehicle","2006 Toyota Kluger 3.3L V6"],["Exported",ts()],["Odometer (km)",+odo.toFixed(1)],["Today (km)",+today.toFixed(1)],["Favourite servo",S[sel].n],["E10 (c/L)",S[sel].p],["Health score",92],["Live samples",LOG.length],["Trips",tr.length]]),"Summary");
+add(sheet(HDR,LOG),"Live Log");
+add(sheet(["Date/time","Route","Distance km","Fuel L","Avg speed km/h","Health","E10 c/L","Cost A$"],tr.map(function(t){var l=parseFloat(t[3]);return[t[0],t[1],parseFloat(t[2]),l,parseFloat(t[4].replace("Avg ","")),(+t[5]||""),+(t[6]*100).toFixed(1),+(l*t[6]).toFixed(2)]}),[18]),"Trips");
+add(sheet(["Date","Distance km","Fuel L","E10 c/L","Cost A$"],DAYS.map(function(r){return[r[0],r[1],r[2],r[3],+(r[2]*r[3]/100).toFixed(2)]}).concat([[DS,+today.toFixed(1),+tdL.toFixed(1),S[sel].p,+(tdL*price()).toFixed(2)]])),"Daily");
+add(sheet(["Recorded","Station","E10 c/L","Fuel"],PRICES,[20,26]),"Fuel Prices");
+add(sheet(["Code","Description","Status","Severity","Likely causes","Est. repair","Suggested action"],DTC,[8,46,10,10,52,14,32]),"Fault Codes");
+add(sheet(["Item","Interval km","Interval months","Last done (date)","Last done (odometer km)","Km remaining","Days remaining","Health %"],M.map(function(m){var c=mcalc(m);return[m.n,m.km,m.mo,m.ld,Math.round(m.lk),Math.round(c.kmLeft),c.days,Math.round(c.p)]}),[22,12,15,16,22,14,14,10]),"Maintenance");
+add(sheet(["Factor","Score"],fac,[22]),"Health Factors");
+var out=XLSX.write(wb,{bookType:"xlsx",type:"array"});
+try{var r=await DL.save({filename:"Kluger-OBD-data-"+DS+".xlsx",data:out});msg.textContent=r.status=="saved"?"Saved.":"Sent."}catch(e){msg.textContent=(e&&e.code=="declined")?"Export cancelled.":"Export failed ("+((e&&e.code)||"error")+")."}
+}
+$("xl").onclick=exportExcel;
+$("clr").onclick=function(){LOG=[];PRICES=[];persist();logPrice();refreshData()};
+DL={save:async function(o){var bl=new Blob([o.data],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},5000);return{status:"saved"}}};
+logPrice();refreshData();
+function td(){return new Date().toLocaleDateString("sv-SE")}
+function dAgo(d){return new Date(Date.now()-d*864e5).toLocaleDateString("sv-SE")}
+var M=[{n:"Engine oil",km:10000,mo:6,lk:odo-8200,ld:dAgo(95)},{n:"Spark plugs",km:100000,mo:96,lk:odo-52000,ld:dAgo(900)},{n:"Air filter",km:30000,mo:24,lk:odo-24500,ld:dAgo(520)},{n:"Transmission fluid",km:60000,mo:48,lk:odo-18000,ld:dAgo(640)},{n:"Coolant",km:60000,mo:36,lk:odo-9000,ld:dAgo(300)},{n:"Brake pads",km:20000,mo:24,lk:odo-17500,ld:dAgo(400)}],armed=-1,at=0,ed=-1;
+try{var m0=JSON.parse(localStorage.getItem("kdMaint")||"null");if(m0)m0.forEach(function(r,i){if(M[i]){M[i].lk=r[0];M[i].ld=r[1];if(r[2])M[i].km=r[2];if(r[3])M[i].mo=r[3]}})}catch(e){}
+function pMaint(){try{localStorage.setItem("kdMaint",JSON.stringify(M.map(function(m){return[m.lk,m.ld,m.km,m.mo]})))}catch(e){}}
+function mcalc(m){var kl=m.km-(odo-m.lk),dl=Math.round((new Date(m.ld).getTime()+m.mo*30.4375*864e5-Date.now())/864e5),p=Math.max(0,Math.min(100,Math.min(kl/m.km*100,dl/(m.mo*30.4375)*100)));return{kmLeft:kl,days:dl,p:p}}
+function fk(x){return Math.abs(Math.round(x)).toLocaleString("en-AU")}
+function renderMaint(){var tot=0;$("mt").innerHTML=M.map(function(m,i){var c=mcalc(m);tot+=c.p;var k=c.p>=60?"ok":c.p>=35?"wa":"cr",a=c.kmLeft<0?"overdue "+fk(c.kmLeft)+" km":fk(c.kmLeft)+" km left",b=c.days<0?"overdue "+(-c.days)+" days":c.days+" days left";return '<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+m.n+'</b><button class="btn" data-i="'+i+'" style="padding:5px 10px;font-size:12px'+(armed==i?';background:var(--wa)':'')+'">'+(armed==i?"Tap again to confirm":"Mark as done")+'</button></div><div class="sm">'+a+' · '+b+'</div><div class="bar"><i class="bg'+k+'" style="width:'+Math.max(2,c.p)+'%"></i></div>'+(ed==i?'<div style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="sm">Every</span><input class="in" id="ek" type="number" inputmode="numeric" min="100" value="'+m.km+'"><span class="sm">km or</span><input class="in" id="em" type="number" inputmode="numeric" min="1" value="'+m.mo+'"><span class="sm">months</span><button class="btn" data-a="save" data-i="'+i+'" style="padding:5px 10px;font-size:12px">Save</button><button class="btn b2" data-a="cancel" data-i="'+i+'" style="padding:5px 10px;font-size:12px">Cancel</button></div></div>':'<div class="sm" style="font-size:11px;margin-top:4px">Every '+fk(m.km)+' km or '+m.mo+' months · last done '+m.ld+' at '+fk(m.lk)+' km · <a data-a="edit" data-i="'+i+'" style="color:var(--ac);cursor:pointer;text-decoration:underline">Edit interval</a></div></div>')}).join("");var h=Math.round(tot/M.length),e=$("mhs");e.textContent=h;e.className=h>=60?"ok":h>=35?"wa":"cr"}
+$("mt").onclick=function(e){var b=e.target.closest("[data-i]");if(!b)return;var i=+b.getAttribute("data-i"),a=b.getAttribute("data-a");clearTimeout(at);if(a=="edit"){ed=i;armed=-1;renderMaint();return}if(a=="cancel"){ed=-1;renderMaint();return}if(a=="save"){var k=Math.round(+$("ek").value),mo=Math.round(+$("em").value);if(k>=100&&k<=1000000&&mo>=1&&mo<=600){M[i].km=k;M[i].mo=mo;pMaint();ed=-1}else{$("ek").style.borderColor="var(--cr)";$("em").style.borderColor="var(--cr)";return}renderMaint();return}if(armed===i){M[i].lk=odo;M[i].ld=td();armed=-1;pMaint()}else{armed=i;at=setTimeout(function(){armed=-1;if(ed<0)renderMaint()},4000)}renderMaint()};
+renderMaint();
+function mk3d(){
+var cv=$("car");if(!window.THREE)return;var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.style.display="none";return}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100),g=new THREE.Group();
+sc.add(new THREE.HemisphereLight(0xffffff,0x333344,1));var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(4,6,5);sc.add(dl);
+var pc=0xcfd3d8;try{pc=+localStorage.getItem("kdPaint")||pc}catch(e){}
+var paint=new THREE.MeshStandardMaterial({color:pc,metalness:.55,roughness:.28});
+function ex(pts,d,m,bev){var s=new THREE.Shape();pts.forEach(function(p,i){i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])});var geo=new THREE.ExtrudeGeometry(s,bev?{depth:d,bevelEnabled:true,bevelSize:.07,bevelThickness:.1,bevelSegments:3}:{depth:d,bevelEnabled:false});geo.translate(0,0,-d/2);g.add(new THREE.Mesh(geo,m))}
+ex([[-2.3,.4],[-2.35,.95],[-2.2,1.5],[-1.9,1.68],[.6,1.68],[1.35,1.2],[2.1,1.05],[2.35,.85],[2.35,.4]],1.7,paint,true);
+ex([[-1.85,1.1],[-1.85,1.58],[.5,1.58],[1.2,1.18]],2.0,new THREE.MeshStandardMaterial({color:0x0a0d12,metalness:.9,roughness:.1}),false);
+var tm=new THREE.MeshStandardMaterial({color:0x111111,roughness:.9}),rm=new THREE.MeshStandardMaterial({color:0xb8bcc4,metalness:.9,roughness:.25});
+[[-1.45,-1],[-1.45,1],[1.45,-1],[1.45,1]].forEach(function(p){var w=new THREE.Group(),t=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.3,28),tm),r=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.32,20),rm);t.rotation.x=r.rotation.x=Math.PI/2;w.add(t,r);w.position.set(p[0],.4,p[1]*.88);g.add(w)});
+var hm=new THREE.MeshBasicMaterial({color:0xffffff}),tl=new THREE.MeshBasicMaterial({color:0xff2a35});
+[[2.43,.9,hm],[-2.43,.95,tl]].forEach(function(l){[-.6,.6].forEach(function(z){var b=new THREE.Mesh(new THREE.BoxGeometry(.06,.1,.32),l[2]);b.position.set(l[0],l[1],z);g.add(b)})});
+var ringM=new THREE.MeshBasicMaterial({color:0x2ee27a,transparent:true,opacity:.8}),ring=new THREE.Mesh(new THREE.RingGeometry(2.9,2.95,64),ringM);ring.rotation.x=-Math.PI/2;ring.position.y=.01;sc.add(ring);
+var sh=new THREE.Mesh(new THREE.CircleGeometry(2.7,48),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35}));sh.rotation.x=-Math.PI/2;sh.position.y=.005;sc.add(sh);
+window.setRing=function(c){ringM.color.setHex(c)};
+sc.add(g);cam.position.set(7.2,3.2,7.2);cam.lookAt(0,.75,0);
+var rot=-.6,dr=false,lx=0;
+cv.addEventListener("pointerdown",function(e){dr=true;lx=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener("pointermove",function(e){if(dr){rot+=(e.clientX-lx)*.012;lx=e.clientX}});
+["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){dr=false})});
+function fit(){var w=cv.clientWidth,h=cv.clientHeight;if(!w)return false;if(cv.width!=Math.round(w*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true}
+(function loop(){requestAnimationFrame(loop);if(!$("s0").classList.contains("on")||!fit())return;if(!dr)rot+=.004;g.rotation.y=rot;R.render(sc,cam)})();
+var sw=$("sw2");[[0xcfd3d8,"Silver"],[0xf4f4f4,"White"],[0x16181c,"Black"],[0xa8202c,"Red"],[0x1f4f9e,"Blue"]].forEach(function(c){var b=document.createElement("button");b.className="dotc";b.title=c[1];b.style.background="#"+("000000"+c[0].toString(16)).slice(-6);b.onclick=function(){paint.color.setHex(c[0]);try{localStorage.setItem("kdPaint",c[0])}catch(e){}};sw.appendChild(b)})
+}
+function mk3dPro(){
+var cv=$("car");if(!window.THREE)return;var TH=THREE,R;try{R=new TH.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.style.display="none";return}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.toneMapping=TH.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputEncoding=TH.sRGBEncoding;
+var sc=new TH.Scene(),cam=new TH.PerspectiveCamera(30,1.4,.1,100),g=new TH.Group();
+sc.add(new TH.HemisphereLight(0xffffff,0x444444,.5));var es=new TH.Scene();es.background=new TH.Color(0x262a32);[[0,6,0,9,.2,9],[-6,2,0,.2,3,9],[6,2,0,.2,3,9],[0,2,-6,9,3,.2],[0,2,6,9,3,.2]].forEach(function(b){var m=new TH.Mesh(new TH.BoxGeometry(b[3],b[4],b[5]),new TH.MeshBasicMaterial({color:0xffffff}));m.position.set(b[0],b[1],b[2]);es.add(m)});sc.environment=new TH.PMREMGenerator(R).fromScene(es,.03).texture;
+[[4,6,5,1.2,0xffffff],[-5,3,-4,.6,0xffffff],[-3,4,6,.5,0xffffff]].forEach(function(l){var d=new TH.DirectionalLight(l[4],l[3]);d.position.set(l[0],l[1],l[2]);sc.add(d)});
+var pc=0xcfd3d8;try{pc=+localStorage.getItem("kdPaint")||pc}catch(e){}
+var o={color:pc,metalness:.55,roughness:.28,clearcoat:1,clearcoatRoughness:.1},P1=new TH.MeshPhysicalMaterial(Object.assign({vertexColors:true,side:TH.DoubleSide},o)),P2=new TH.MeshPhysicalMaterial(o);
+function F(pts){var P=new TH.SplineCurve(pts.map(function(p){return new TH.Vector2(p[0],p[1])})).getPoints(300);return function(x){for(var i=1;i<P.length;i++)if(P[i].x>=x){var a=P[i-1],b=P[i];return a.y+(b.y-a.y)*(x-a.x)/((b.x-a.x)||1)}return P[P.length-1].y}}
+function loft(x0,x1,N,fy,fw,n2,col){var M=40,pos=[],cl=[],ix=[],i,j;for(i=0;i<=N;i++){var x=x0+(x1-x0)*i/N,y=fy(x),w=fw(x),m=(y[0]+y[1])/2,h=(y[1]-y[0])/2;for(j=0;j<M;j++){var a=j/M*Math.PI*2,c=Math.cos(a),s=Math.sin(a);pos.push(x,m+h*Math.sign(s)*Math.pow(Math.abs(s),2/n2),w*Math.sign(c)*Math.pow(Math.abs(c),2/n2));cl.push.apply(cl,col(s))}}
+for(i=0;i<N;i++)for(j=0;j<M;j++){var a=i*M+j,b=i*M+(j+1)%M,c=(i+1)*M+j,d=(i+1)*M+(j+1)%M;ix.push(a,c,b,b,c,d)}
+[0,N].forEach(function(e){var x=x0+(x1-x0)*e/N,y=fy(x),k=pos.length/3;pos.push(x,(y[0]+y[1])/2,0);cl.push.apply(cl,col(0));for(var j=0;j<M;j++)ix.push(k,e*M+j,e*M+(j+1)%M)});
+var geo=new TH.BufferGeometry();geo.setAttribute("position",new TH.Float32BufferAttribute(pos,3));geo.setAttribute("color",new TH.Float32BufferAttribute(cl,3));geo.setIndex(ix);geo.computeVertexNormals();return new TH.Mesh(geo,P1)}
+var bc=function(s){return s<-.72?[.1,.1,.11]:[1,1,1]},gc=function(s){return s>.93?[1,1,1]:[.02,.025,.03]};
+var ft=F([[-2.28,.8],[-2.2,.9],[-2.12,1.2],[-2,1.26],[-1.5,1.245],[-.8,1.23],[0,1.21],[.5,1.22],[.95,1.27],[1.2,1.255],[1.53,1.21],[1.86,1.13],[2.03,1.07],[2.11,.97],[2.195,.74],[2.278,.66]]),fb=F([[-2.28,.45],[-2,.32],[2,.32],[2.278,.45]]),fw=F([[-2.28,.76],[-2.1,.88],[-1.2,.9125],[1.2,.9125],[2,.89],[2.278,.76]]);
+g.add(loft(-2.28,2.278,64,function(x){return[fb(x),ft(x)]},fw,6,bc));
+var fr=F([[-2.1,1.3],[-2.04,1.44],[-1.96,1.69],[-1.85,1.72],[-1.55,1.725],[-.8,1.745],[-.3,1.75],[.03,1.72],[.2,1.67],[.44,1.58],[.7,1.44],[.94,1.27]]),fg=F([[-2.1,.72],[-1.9,.77],[.5,.78],[.94,.72]]);
+g.add(loft(-2.1,.94,56,function(x){return[ft(x)-.04,fr(x)]},fg,6,gc));
+function bx(w,h,d,m,x,y,z){var b=new TH.Mesh(new TH.BoxGeometry(w,h,d),m);b.position.set(x,y,z);g.add(b)}
+var dk=new TH.MeshStandardMaterial({color:0x0b0c0e,roughness:.6}),ch=new TH.MeshStandardMaterial({color:0xcfd2d8,metalness:1,roughness:.2}),hl=new TH.MeshStandardMaterial({color:0xffffff,emissive:0xbfd4ff,emissiveIntensity:1.2}),tlm=new TH.MeshStandardMaterial({color:0xff2a35,emissive:0xff1020,emissiveIntensity:1.1});
+bx(.05,.2,.72,dk,2.27,.86,0);[.93,.86,.79].forEach(function(y){bx(.03,.025,.72,ch,2.295,y,0)});bx(.04,.1,.62,dk,2.28,.52,0);bx(.28,.04,1.3,P2,-1.92,1.73,0);var em=new TH.Mesh(new TH.SphereGeometry(.06,16,12),ch);em.scale.set(.25,.8,1.4);em.position.set(2.3,.86,0);g.add(em);
+[-1,1].forEach(function(s){bx(.06,.17,.4,hl,2.2,.9,s*.6);bx(.04,.07,.07,hl,2.27,.5,s*.55);bx(.06,.33,.2,tlm,-2.14,.99,s*.7);bx(.14,.1,.14,P2,.78,1.28,s*.87);bx(.08,.36,.02,P2,-.15,1.4,s*.785);[.94,-.15,-1.19].forEach(function(x){bx(.012,.55,.012,dk,x,.75,s*.875)});bx(.16,.03,.03,ch,0,1.1,s*.87);bx(.16,.03,.03,ch,-1.01,1.1,s*.87);
+var rl=new TH.Mesh(new TH.CylinderGeometry(.022,.022,1.95,10),dk);rl.rotation.z=Math.PI/2;rl.position.set(-.78,1.77,s*.65);g.add(rl)});
+[[-1.32,-1],[-1.32,1],[1.47,-1],[1.47,1]].forEach(function(p){var w=new TH.Group(),t=new TH.Mesh(new TH.CylinderGeometry(.35,.35,.225,40),new TH.MeshStandardMaterial({color:0x101012,roughness:.95})),r=new TH.Mesh(new TH.CylinderGeometry(.25,.25,.245,36),new TH.MeshStandardMaterial({color:0x8b8e94,metalness:.8,roughness:.35}));t.rotation.x=r.rotation.x=Math.PI/2;w.add(t,r);
+[-1,1].forEach(function(f){for(var k=0;k<5;k++){var sp=new TH.Group(),b=new TH.Mesh(new TH.BoxGeometry(.05,.2,.02),dk);b.position.set(0,.13,0);sp.add(b);sp.rotation.z=k*Math.PI*2/5;sp.position.z=f*.126;w.add(sp)}});
+w.position.set(p[0],.35,p[1]*.8);g.add(w);var ar=new TH.Mesh(new TH.CircleGeometry(.43,32),new TH.MeshBasicMaterial({color:0x050506,side:TH.DoubleSide}));ar.position.set(p[0],.4,p[1]*.915);g.add(ar);var fl=new TH.Mesh(new TH.TorusGeometry(.44,.035,8,40),P2);fl.position.set(p[0],.4,p[1]*.925);g.add(fl)});
+var ringM=new TH.MeshBasicMaterial({color:0x2ee27a,transparent:true,opacity:.85}),ring=new TH.Mesh(new TH.RingGeometry(3,3.04,96),ringM);ring.rotation.x=-Math.PI/2;ring.position.y=.01;sc.add(ring);
+var sh=new TH.Mesh(new TH.CircleGeometry(2.7,48),new TH.MeshBasicMaterial({color:0,transparent:true,opacity:.4}));sh.rotation.x=-Math.PI/2;sh.scale.set(1,.5,1);sh.position.y=.005;sc.add(sh);
+window.setRing=function(c){ringM.color.setHex(c)};
+window.setCarModel=function(ab,quiet){if(!TH.GLTFLoader)return false;var msg=$("lmm");try{new TH.GLTFLoader().parse(ab,"",function(gl){var m=gl.scene,s=new TH.Box3().setFromObject(m).getSize(new TH.Vector3());if(s.z>s.x)m.rotation.y=Math.PI/2;m.traverse(function(o){if(o.material&&o.material.metalness>.5)o.material.metalness=.35});var w=new TH.Group(),h=new TH.Group();w.add(m);var s2=new TH.Box3().setFromObject(w).getSize(new TH.Vector3());w.scale.setScalar(4.69/s2.x);var b3=new TH.Box3().setFromObject(w),c=b3.getCenter(new TH.Vector3());w.position.set(-c.x,-b3.min.y,-c.z);h.add(w);while(g.children.length)g.remove(g.children[0]);g.add(h);window.flipCar=function(){h.rotation.y+=Math.PI};if(!quiet)msg.textContent="Model loaded. Tap Flip if the car faces backwards."},function(){msg.textContent="Could not read that file. Use a .glb model."})}catch(e){msg.textContent="Could not read that file. Use a .glb model."}};
+sc.add(g);cam.position.set(5.6,2.4,5.6);cam.lookAt(0,.8,0);
+var rot=-.7,dr=false,lx=0;
+cv.addEventListener("pointerdown",function(e){dr=true;lx=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener("pointermove",function(e){if(dr){rot+=(e.clientX-lx)*.012;lx=e.clientX}});
+["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){dr=false})});
+function fit(){var w=cv.clientWidth,h=cv.clientHeight;if(!w)return false;if(cv.width!=Math.round(w*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true}
+(function loop(){requestAnimationFrame(loop);if(!$("s0").classList.contains("on")||!fit())return;if(!dr)rot+=.004;g.rotation.y=rot;R.render(sc,cam)})();
+var sw=$("sw2");[[0xcfd3d8,"Silver"],[0xf4f4f4,"White"],[0x16181c,"Black"],[0xa8202c,"Red"],[0x1f4f9e,"Blue"]].forEach(function(c){var b=document.createElement("button");b.className="dotc";b.title=c[1];b.style.background="#"+("000000"+c[0].toString(16)).slice(-6);b.onclick=function(){P1.color.setHex(c[0]);P2.color.setHex(c[0]);try{localStorage.setItem("kdPaint",c[0])}catch(e){}};sw.appendChild(b)})
+}
+mk3dPro();
+function idb(cb){try{var r=indexedDB.open("kdCar",1);r.onupgradeneeded=function(){r.result.createObjectStore("f")};r.onsuccess=function(){cb(r.result)}}catch(e){}}
+$("lm").onclick=function(){$("lmf").click()};
+$("lmf").onchange=function(){var f=this.files[0];if(!f)return;$("lmm").textContent="Loading...";var rd=new FileReader();rd.onload=function(){if(window.setCarModel&&setCarModel(rd.result)!==false){idb(function(d){try{d.transaction("f","readwrite").objectStore("f").put(rd.result,"car")}catch(e){}})}else $("lmm").textContent="3D loader not available."};rd.readAsArrayBuffer(f)};
+$("lf").onclick=function(){if(window.flipCar)flipCar()};
+$("ld").onclick=function(){idb(function(d){try{d.transaction("f","readwrite").objectStore("f").delete("car").onsuccess=function(){location.reload()}}catch(e){}})};
+idb(function(d){try{var q=d.transaction("f").objectStore("f").get("car");q.onsuccess=function(){if(q.result&&window.setCarModel)setCarModel(q.result,true)}}catch(e){}});
+document.querySelectorAll(".chips [data-go]").forEach(function(b){b.onclick=function(){nav.querySelectorAll("button")[+b.getAttribute("data-go")].click()}});
+var wa=0;function spin(s,bad){wa+=s*.9;["w1","w2"].forEach(function(id){var e=$(id);e.setAttribute("transform","rotate("+wa+" "+e.getAttribute("data-c")+")")});$("hst").textContent=s>1?"Driving · "+Math.round(s)+" km/h":"Parked";$("hst").style.color=bad?"var(--cr)":"var(--mu)";$("gs").style.stopColor=bad?"#ff4757":"var(--ac)"}
+var t0=0,run=0;
+function st(v,w){if(!w)return"ok";return v>=w[1]?"cr":v>=w[0]?"wa":"ok"}
+function tick(){t0+=1;
+var D=OBD.live?OBD.read():(OBD.demo?null:OBD.blank()),spd,rpm,load,v;
+if(D){spd=D.spd||0;rpm=Math.round(D.rpm||0);load=isNaN(D.load)?0:D.load;v={cool:D.cool,load:D.load,thr:D.thr,volt:D.volt,maf:D.maf,trim:D.trim,iat:D.iat,run:D.run}}
+else{var spd=Math.max(0,60+45*Math.sin(t0/9)+6*Math.sin(t0/2.3));
+var rpm=Math.round(800+spd*26+80*Math.sin(t0));
+var load=Math.min(100,22+spd*.45+4*Math.sin(t0/3));
+var v={cool:90+3*Math.sin(t0/20),load:load,thr:Math.min(100,12+spd*.4),volt:14.1+.15*Math.sin(t0/4),maf:rpm*load/4200,trim:2.5+2*Math.sin(t0/6),iat:34+Math.sin(t0/30)*2,run:run+=.015};
+}
+OBD.sp=spd;var LH=OBD.live?v.maf*3600/(14.1*745):NaN;if(isFinite(LH)){tL+=LH*0.9/3600;tdL+=LH*0.9/3600}if(OBD.live)tripStep(spd,LH);
+var dk=(OBD.live||!OBD.demo)?spd/3600*0.9:0;odo+=dk;today+=dk;tkm+=dk;$("odo").textContent=odo.toLocaleString("en-AU",{minimumFractionDigits:1,maximumFractionDigits:1});$("today").textContent=today.toFixed(1);$("tkm").textContent=tkm.toFixed(1);$("tcost").textContent=fmt((OBD.live?tL:tkm*(7+load/12)/100)*price());$("today2").textContent=today.toFixed(1);$("todayc").textContent=fmt(tdL*price());if(OBD.live)sampleLog(spd,rpm,load,v);if(t0%30==0&&ed<0)renderMaint();if(window.setRing)setRing(v.cool>=105||v.volt<13?0xff4757:0x2ee27a);spin(spd,v.cool>=105||v.volt<13);
+$("spd").textContent=Math.round(spd);$("rpm").textContent=rpm+" rpm";
+$("rpmArc").setAttribute("stroke-dasharray",(rpm/6500*360)+" 478");
+$("eco").textContent=OBD.live?(spd>5&&isFinite(LH)?(LH/spd*100).toFixed(1):"–"):(7+load/12).toFixed(1);
+tiles.forEach(function(t){var k=t[2],val=v[k];if(val==null||isNaN(val)){$("t_"+k).textContent="–";$("t_"+k).className="big";$("b_"+k).style.width="0";return}var s=k=="volt"?(val<13.2?"cr":val<13.8?"wa":"ok"):st(val,t[3]);
+var e=$("t_"+k);e.textContent=k=="volt"||k=="maf"||k=="trim"?val.toFixed(1):Math.round(val);e.className="big "+s;
+var p=k=="volt"?(val-11)/4*100:k=="cool"?(val-60)/60*100:k=="iat"?val/80*100:k=="maf"?val/150*100:k=="trim"?(val+25)/50*100:k=="run"?Math.min(100,val):val;
+var b=$("b_"+k);b.style.width=Math.max(2,Math.min(100,p))+"%";b.className="bg"+s});
+}
+/* ===== LIVE OBD over Web Bluetooth (BLE ELM327). Run in the Bluefy browser. ===== */
+var tL=0,OBD={live:false,demo:true,V:{},sup:null,proto:"",ch:null,dev:null,buf:"",res:null,q:Promise.resolve(),errs:0,ms:0,wl:null,id:0,last:"",busy:false,sp:0};
+var UU=[0xFFF0,0xFFE0,0x18F0,0xFFE5,"6e400001-b5a3-f393-b0a9-e50e24dcca9e","e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
+var W2={"0C":1,"10":1,"42":1,"1F":1},K={"0C":"rpm","0D":"spd","04":"load","05":"cool","0F":"iat","10":"maf","11":"thr","06":"st","07":"lt","42":"volt","1F":"run","2F":"fuel"};
+var PF={"0C":function(b){return(b[0]*256+b[1])/4},"0D":function(b){return b[0]},"04":function(b){return b[0]*100/255},"05":function(b){return b[0]-40},"0F":function(b){return b[0]-40},"10":function(b){return(b[0]*256+b[1])/100},"11":function(b){return b[0]*100/255},"06":function(b){return(b[0]-128)*100/128},"07":function(b){return(b[0]-128)*100/128},"42":function(b){return(b[0]*256+b[1])/1000},"1F":function(b){return(b[0]*256+b[1])/60},"2F":function(b){return b[0]*100/255}};
+var DD={"P0420":["Catalyst efficiency below threshold (B1)","Worn catalyst, O2 sensor, exhaust leak"],"P0430":["Catalyst efficiency below threshold (B2)","Worn catalyst, O2 sensor, exhaust leak"],"P0171":["System too lean (B1)","Vacuum leak, dirty MAF, weak fuel pump"],"P0174":["System too lean (B2)","Vacuum leak, dirty MAF, weak fuel pump"],"P0172":["System too rich (B1)","Leaking injector, MAF fault, high fuel pressure"],"P0175":["System too rich (B2)","Leaking injector, MAF fault, high fuel pressure"],"P0300":["Random/multiple misfire","Plugs, coils, vacuum leak, fuel delivery"],"P0101":["MAF circuit range/performance","Dirty or faulty MAF, intake leak"],"P0113":["Intake air temp sensor high","IAT sensor or wiring"],"P0128":["Coolant below thermostat temp","Stuck-open thermostat"],"P0335":["Crankshaft sensor circuit","CKP sensor or wiring"],"P0340":["Camshaft sensor circuit","CMP sensor or wiring"],"P0442":["Small EVAP leak","Fuel cap, EVAP hose"],"P0455":["Large EVAP leak","Fuel cap off, EVAP hose or valve"]};
+for(var ci=1;ci<=6;ci++)DD["P030"+ci]=["Cylinder "+ci+" misfire","Spark plug, coil, injector, compression"];
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function dbg(s){var e=$("dbg");if(!e)return;e.textContent=(e.textContent+s+"\n").split("\n").slice(-70).join("\n");e.scrollTop=1e9}
+function sts(t){if(t!=null)$("cs").textContent=t;var d=document.querySelector(".hero .dot");if(d)d.textContent="● "+(OBD.live?"Live":OBD.demo?"Simulated":"No data");selfTest()}
+function selfTest(){$("st").textContent="Self-test · Bluetooth: "+(navigator.bluetooth?"available":"NOT available (open in Bluefy)")+" · Adapter: "+(OBD.ch?"connected":"no")+" · Protocol: "+(OBD.proto||"–")+" · PIDs: "+(OBD.sup?Object.keys(OBD.sup).length:"–")+" · Reply: "+(OBD.ms?OBD.ms+" ms":"–")}
+function onData(e){var s=new TextDecoder().decode(e.target.value);dbg("< "+s.replace(/\r/g,"\\r"));OBD.buf+=s;var i=OBD.buf.indexOf(">");if(i<0)return;var t=OBD.buf.slice(0,i);OBD.buf=OBD.buf.slice(i+1);if(OBD.res){var r=OBD.res;OBD.res=null;r(t)}}
+function send(c,ms){return OBD.q=OBD.q.then(function(){return new Promise(function(ok){var t0=Date.now(),done=false,to=setTimeout(function(){if(!done){done=true;OBD.res=null;OBD.buf="";dbg("! timeout "+c);ok("")}},ms||2500);OBD.res=function(t){if(done)return;done=true;clearTimeout(to);OBD.ms=Date.now()-t0;ok(t)};OBD.buf="";dbg("> "+c);var p=OBD.ch.w,d=new TextEncoder().encode(c+"\r");try{(p.properties.writeWithoutResponse?p.writeValueWithoutResponse(d):p.writeValue(d)).catch(function(e){if(!done){done=true;clearTimeout(to);dbg("! write "+e.message);ok("")}})}catch(e){done=true;clearTimeout(to);ok("")}})})}
+async function pid(h,ms){var r=await send("01"+h,ms||2500);OBD.last=r;var s=r.replace(/\s/g,"").toUpperCase().replace("SEARCHING...",""),i=s.indexOf("41"+h);if(i<0)return null;var x=s.slice(i+4),b=[];for(var k=0;k+1<x.length&&b.length<4;k+=2){var n=parseInt(x.substr(k,2),16);if(isNaN(n))break;b.push(n)}return b.length?b:null}
+async function rd(h){if(OBD.sup&&!OBD.sup[h])return;var b=await pid(h);if(!b||b.length<(W2[h]?2:1)){if(OBD.last==="")OBD.errs++;return}OBD.errs=0;OBD.V[K[h]]={v:PF[h](b),t:Date.now()}}
+OBD.read=function(){var o={},n=Date.now(),g=function(k){var x=OBD.V[k];return x&&n-x.t<6000?x.v:NaN};["spd","rpm","load","cool","thr","maf","iat","run","volt"].forEach(function(k){o[k]=g(k)});o.run=o.run/60;var a=g("st"),b=g("lt");o.trim=isNaN(a)?b:isNaN(b)?a:a+b;return o};
+OBD.blank=function(){return{spd:0,rpm:0,load:NaN,cool:NaN,thr:NaN,volt:NaN,maf:NaN,trim:NaN,iat:NaN,run:NaN}};
+async function init(){for(var c of["ATZ","ATE0","ATL0","ATS0","ATH0","ATAT1","ATSP0"]){var r=await send(c,c=="ATZ"?4500:2000);if(c=="ATE0"&&!/OK/.test(r))dbg("! ATE0 gave no OK")}
+OBD.sup={};var base=0,any=false;for(var bk of["00","20","40"]){var b=await pid(bk,15000);if(!b||b.length<4)break;any=true;var m=((b[0]*256+b[1])*256+b[2])*256+b[3];for(var i=0;i<32;i++)if(Math.floor(m/Math.pow(2,31-i))%2==1)OBD.sup[(base+i+1).toString(16).toUpperCase().padStart(2,"0")]=1;base+=32;if(!OBD.sup[base.toString(16).toUpperCase().padStart(2,"0")])break}
+if(!any){OBD.sup=null;return false}OBD.proto=(await send("ATDP")).replace(/[\r\n]+/g," ").trim();return true}
+async function link(){var s=await OBD.dev.gatt.connect(),sv=await s.getPrimaryServices(),n=null,w=null;
+for(var x of sv){var cs=await x.getCharacteristics(),nn=cs.filter(function(c){return c.properties.notify||c.properties.indicate})[0],can=function(c){return c.properties.write||c.properties.writeWithoutResponse},ww=cs.filter(function(c){return c!==nn&&can(c)})[0]||(nn&&can(nn)?nn:null);if(nn&&ww){n=nn;w=ww;dbg("service "+x.uuid+" notify "+nn.uuid+" write "+ww.uuid);break}}
+if(!n)throw new Error("no serial service found (see debug log)");OBD.ch={n:n,w:w};await n.startNotifications();n.removeEventListener("characteristicvaluechanged",onData);n.addEventListener("characteristicvaluechanged",onData);OBD.q=Promise.resolve();OBD.errs=0;sts("Starting adapter…");
+if(!(await init())){sts("Adapter OK but the car did not answer. Ignition ON, then tap Connect again.");return}
+OBD.live=true;OBD.demo=false;$("dm").checked=false;sts("Connected · "+(OBD.proto||"protocol ?"));wake();pollLoop()}
+async function connect(){if(!navigator.bluetooth){sts("Web Bluetooth is not available here. Open this page in the Bluefy browser.");return}if(OBD.busy)return;OBD.busy=true;
+try{if(!OBD.dev){OBD.dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:UU});OBD.dev.addEventListener("gattserverdisconnected",lost)}await link()}catch(e){sts("Could not connect: "+(e&&e.message||e))}OBD.busy=false}
+async function lost(){OBD.live=false;tripEnd();OBD.ch=null;sts("Connection lost. Reconnecting…");if(OBD.busy)return;OBD.busy=true;for(var i=1;i<=6;i++){await sleep(2000*i);try{await link();OBD.busy=false;return}catch(e){}}OBD.busy=false;sts("Connection lost. Tap Connect.")}
+async function pollLoop(){var c=0,id=++OBD.id;while(OBD.live&&OBD.id==id){if(document.hidden){await sleep(700);continue}var l=["0C","0D","04","11"];if(c%3==0)l=l.concat(["10","06","07","42"]);if(c%10==0)l=l.concat(["05","0F","1F","2F"]);
+for(var h of l){if(!OBD.live)break;await rd(h)}
+if(c%10==0&&(!OBD.sup||!OBD.sup["42"])){var m=parseFloat(await send("ATRV"));if(m>5&&m<20)OBD.V.volt={v:m,t:Date.now()}}
+if(OBD.errs>=12){OBD.live=false;sts("No replies from the car. Check ignition, then tap Connect.");break}c++;await sleep(20)}}
+async function wake(){try{if(navigator.wakeLock&&!OBD.wl){OBD.wl=await navigator.wakeLock.request("screen");OBD.wl.addEventListener("release",function(){OBD.wl=null})}}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){if(OBD.live)wake();else if(OBD.dev&&!OBD.busy)lost()}});
+function dtcs(t,mode,can){var L=t.split(/[\r\n]+/).map(function(x){return x.replace(/\s/g,"").toUpperCase()}).filter(function(x){return x&&x!="SEARCHING..."}),G=[],cur=null,out=[];
+L.forEach(function(x){if(/^[0-9A-PF]{3}$/.test(x)&&L.length>1)return;if(/^\d:/.test(x)){cur=(cur||"")+x.slice(2);return}if(cur!==null){G.push(cur);cur=null}if(x.indexOf(mode)==0)cur=x});if(cur!==null)G.push(cur);
+G.forEach(function(g){if(g.indexOf(mode)!=0)return;var b=g.slice(2);if(can)b=b.slice(2);for(var i=0;i+4<=b.length;i+=4){var d=parseInt(b.substr(i,4),16);if(!d||isNaN(d))continue;var c="PCBU"[d>>14]+((d>>12)&3)+(d&4095).toString(16).toUpperCase().padStart(3,"0");if(out.indexOf(c)<0)out.push(c)}});return out}
+function showDTC(a,p){DTC=[];var h="";a.concat(p.filter(function(c){return a.indexOf(c)<0})).forEach(function(c){var d=DD[c]||["No description stored","Look up "+c+" for this vehicle"],pe=a.indexOf(c)<0;DTC.push([c,d[0],pe?"Pending":"Active","–",d[1],"–","Have it checked, then clear"]);h+='<div class="li" style="display:block"><b>'+c+'</b> <span class="pill '+(pe?"":"wa")+'" style="float:right">'+(pe?"Pending":"Active")+'</span><div>'+d[0]+'</div><div class="sm">Possible causes: '+d[1]+'</div></div>'});$("hlt").textContent=DTC.length?DTC.length+" fault code(s) stored.":"No fault codes stored.";$("dtcl").innerHTML=h||'<span class="ok">No fault codes stored.</span>';refreshData();try{localStorage.setItem("kdCodes",JSON.stringify({t:ts(),c:DTC.map(function(x){return x[0]})}))}catch(e){}}
+async function readDTC(){var m=$("dtcm");if(!OBD.live){m.textContent="Connect to the adapter first.";return}m.textContent="Reading…";var can=/15765|CAN/i.test(OBD.proto),a=dtcs(await send("03",9000),"43",can),p=dtcs(await send("07",9000),"47",can),s=await pid("01");showDTC(a,p);m.textContent="Read "+(a.length+p.length)+" code(s)"+(s?" · warning light "+((s[0]&128)?"ON":"off"):"")}
+async function clearDTC(){var m=$("dtcm");if(!OBD.live){m.textContent="Connect first.";return}if(OBD.sp>5){m.textContent="Locked while driving.";return}await readDTC();if(!confirm("Codes were saved on this phone. Clear all fault codes?"))return;if(!confirm("Really clear? The warning light and stored data reset."))return;var r=await send("04",6000);m.textContent=/44/.test(r)?"Codes cleared.":"Car did not confirm. Reply: "+r.trim();setTimeout(readDTC,1500)}
+$("cn").onclick=connect;$("rdc").onclick=readDTC;$("clc").onclick=clearDTC;$("dm").onchange=function(){OBD.demo=this.checked;sts()};
+$("od").onclick=function(){if(OBD.sp>5)return;var v=parseFloat(prompt("Dash odometer reading (km)",odo.toFixed(1)));if(v>0){odo=v;persist()}};
+sts("Not connected");
+
+/* ===== trips, alerts, fuel level, weekly chart ===== */
+var TR=null,WD=["S","M","T","W","T","F","S"],LD=function(d){return d.toLocaleDateString("sv-SE")};
+function tripEnd(){var x=TR;TR=null;if(!x||x.km<.3)return;var h=Math.max(.01,(x.d-Math.min(x.still,180))/3600);tr.unshift([x.t.toLocaleString("en-AU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),"Trip",x.km.toFixed(1)+" km",x.L.toFixed(1)+" L","Avg "+Math.round(x.km/h)+" km/h","–",price(),LD(x.t)]);tr=tr.slice(0,60);try{localStorage.setItem("kdTrips",JSON.stringify(tr))}catch(e){}renderTrips();weekRender();persist();refreshData()}
+function tripStep(spd,lh){if(!TR&&spd>3)TR={t:new Date(),km:0,L:0,d:0,still:0};if(!TR)return;TR.d+=.9;TR.km+=spd/3600*.9;if(isFinite(lh))TR.L+=lh*.9/3600;if(spd<2){TR.still+=.9;if(TR.still>180)tripEnd()}else TR.still=0}
+function weekRender(){var b=[],tot=0,mx=1;for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*864e5),iso=LD(d),km=0;tr.forEach(function(t){if(t[7]==iso)km+=parseFloat(t[2])||0});tot+=km;mx=Math.max(mx,km);b.push([WD[d.getDay()],km])}
+$("wk").innerHTML=b.map(function(x){return'<div><i style="height:'+Math.max(2,Math.round(x[1]/mx*60))+'px"></i>'+x[0]+'</div>'}).join("");$("wkl").textContent="This week · "+Math.round(tot)+" km"}
+try{tr=JSON.parse(localStorage.getItem("kdTrips")||"[]")}catch(e){tr=[]}renderTrips();weekRender();
+$("sim").textContent="Set E10 price";$("sim").onclick=function(){var v=parseFloat(prompt("E10 price at "+S[sel].n+" (cents per litre)",S[sel].p));if(v>50&&v<400){S[sel].p=v;upd=new Date();info()}};
+$("cp").onclick=function(){var s=[HDR].concat(LOG).map(function(r){return r.join(",")}).join("\n"),m=$("xmsg");try{navigator.clipboard.writeText(s).then(function(){m.textContent="Copied "+LOG.length+" rows."},function(){m.textContent="Copy was blocked by the browser."})}catch(e){m.textContent="Copy is not available here."}};
+setInterval(function(){var a=$("alr"),f=document.querySelector(".fp");if(!a)return;
+if(OBD.live){var d=OBD.read(),m=[];if(d.cool>=105)m.push("Coolant "+Math.round(d.cool)+" °C. Pull over safely.");if(d.rpm>400&&d.volt<12.2)m.push("Battery "+d.volt.toFixed(1)+" V. Charging problem?");if(Math.abs(d.trim)>15)m.push("Fuel trim "+Math.round(d.trim)+"%. Check for leaks.");a.textContent=m.join(" · ");a.style.display=m.length?"block":"none";var x=OBD.V.fuel,ok=x&&Date.now()-x.t<90000;if(f){f.style.display=ok?"":"none";if(ok)f.innerHTML='<b>'+Math.round(x.v)+'</b>% <span class="u">fuel</span>'}}
+else{a.style.display="none";if(f&&!OBD.demo)f.style.display="none"}},1000);
+
+tick();setInterval(tick,900);
+</script></body></html>
